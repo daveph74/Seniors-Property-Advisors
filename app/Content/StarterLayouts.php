@@ -72,7 +72,7 @@ class StarterLayouts
                 .'will tell you where you stand — with no pressure and nothing to sign.',
             'buttons' => [
                 ['label' => 'Get Started', 'variant' => 'secondary', 'action' => 'open-finder', 'arrow' => true],
-                ['label' => 'Call 1300 277 228', 'variant' => 'ghost', 'href' => 'tel:1300277228', 'onNavy' => true],
+                ['label' => 'Call 1800 455 488', 'variant' => 'ghost', 'href' => 'tel:1800455488', 'onNavy' => true],
             ],
             'trustMarks' => ['Independent advice', 'No agent commissions', 'Australian owned'],
         ]);

@@ -673,6 +673,8 @@ class OwaspTest extends TestCase
         $this->assertStringNotContainsString('facebook', $policy);
         $this->assertStringNotContainsString('fonts.googleapis.com', $policy);
         $this->assertStringNotContainsString('sha256-', $policy);
+        $this->assertStringNotContainsString('clarity.ms', $policy);
+        $this->assertStringNotContainsString('c.bing.com', $policy);
 
         $this->put('/cms/settings', [
             'name' => 'Seniors Property Advisors',
@@ -688,9 +690,17 @@ class OwaspTest extends TestCase
                 'https://connect.facebook.net',
                 "'sha256-qI7V6rI+HXY57w5u2vc9R4Vxl20Gv1igy5KLw2pcKp8='",
                 "'sha256-Uz0yn00PqpvyPuK+MptaAirzRCPwuCU4Vhj/iAbfJxk='",
+                "'sha256-k67FGHBXOejW3b4JUM+wsZ6IR7wmuc1qdGkG1qytnKw='",
+                'https://*.clarity.ms',
+                'https://c.bing.com',
             ],
-            'connect-src' => ['https://www.facebook.com', 'https://connect.facebook.net'],
-            'img-src' => ['https://www.facebook.com'],
+            'connect-src' => [
+                'https://www.facebook.com',
+                'https://connect.facebook.net',
+                'https://*.clarity.ms',
+                'https://c.bing.com',
+            ],
+            'img-src' => ['https://www.facebook.com', 'https://*.clarity.ms', 'https://c.bing.com'],
             'style-src' => ['https://fonts.googleapis.com'],
             'font-src' => ['https://fonts.gstatic.com'],
         ];

@@ -77,6 +77,8 @@ test('every step renders, and a finished form comes back with a real reference',
     await expect(modal.locator('.ref')).toContainText(/AF-\d{4}-\d{5}/);
     /* Nothing sends mail, so nothing may say it does. */
     await expect(modal.locator('.success')).not.toContainText(/email/i);
+    expect(await page.evaluate(() => (window.dataLayer || []).filter((entry) => entry?.event === 'enquiry_sent')))
+        .toEqual([{ event: 'enquiry_sent', form: 'agent-finder' }]);
 
     expect(problems, 'the wizard must raise no errors on any step').toEqual([]);
 });

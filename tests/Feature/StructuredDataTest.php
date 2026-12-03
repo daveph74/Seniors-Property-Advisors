@@ -69,7 +69,7 @@ class StructuredDataTest extends TestCase
 
         $this->assertSame('Seniors Property Advisors', $organisation['name']);
         $this->assertSame(url('/'), $organisation['url']);
-        $this->assertSame('1300 277 228', $organisation['telephone']);
+        $this->assertSame('1800 455 488', $organisation['telephone']);
         $this->assertSame('Level 14, 50 Carrington St', $organisation['address']['streetAddress']);
         $this->assertSame('Sydney', $organisation['address']['addressLocality']);
         $this->assertSame('NSW', $organisation['address']['addressRegion']);
@@ -93,7 +93,7 @@ class StructuredDataTest extends TestCase
 
         $this->assertSame('Australia', $organisation['areaServed']['name']);
         $this->assertSame('Country', $organisation['areaServed']['@type']);
-        $this->assertSame('1300 277 228', $organisation['telephone']);
+        $this->assertSame('1800 455 488', $organisation['telephone']);
         $this->assertSame('AU', $organisation['address']['addressCountry']);
     }
 

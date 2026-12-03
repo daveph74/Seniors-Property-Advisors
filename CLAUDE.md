@@ -580,7 +580,7 @@ it in 2019 and there are no paginated addresses), `speakable` (news publishers o
 page would make it slower.
 
 **`ProfessionalService`, not `LocalBusiness`.** Both are narrower than `Organization` and both take an
-address, but `LocalBusiness` claims a place a customer can walk into, and a 1300 number with a serviced
+address, but `LocalBusiness` claims a place a customer can walk into, and an 1800 number with a serviced
 office on level 14 is not that. `areaServed: Australia` says the true thing instead. The organisation node
 carries an `@id`, and an article's `publisher` points at it rather than restating the name — two nodes
 describing one business are two businesses as far as a search engine is concerned. The email is read out of
@@ -734,6 +734,17 @@ hash, which replaces the old one rather than joining it. **The policy is this ap
 server's**: a request to "update the CSP in nginx" means editing `SecurityHeaders`. Should nginx ever
 add a `Content-Security-Policy` of its own, the browser enforces both, and a host must be allowed in
 each — the symptom being a source plainly present in this policy and still refused.
+
+**Microsoft Clarity** rides on the same GTM id, for the same reason: the container injects it. Its
+inline bootstrap is allowed by hash (`CLARITY_INLINE`, supplied by the marketing agency, with the same
+edit-the-tag-and-it-breaks trap as the pixel's), and `CLARITY_HOSTS` — `https://*.clarity.ms` and
+`https://c.bing.com` — are added to `script-src`, `connect-src` and `img-src`. **The hash alone does
+nothing useful**: it lets the bootstrap run, and the bootstrap's first act is loading
+`www.clarity.ms/tag/…`, so the console error just moves to `Refused to load the script
+'https://www.clarity.ms/…'` and the dashboard stays empty. The subdomain wildcard is the one
+deliberate exception to "nothing wider": Clarity balances its collection across `a.clarity.ms` to
+`z.clarity.ms`, and Microsoft's own CSP guidance names `*.clarity.ms` for that reason. It is a
+wildcard over one vendor's domain, not over Google's or a whole scheme.
 
 The SEO defaults are the exception and they live on `/cms/seo` under `seo.manage`, so this row has two
 writers. That is only safe because both go through `Site::merge()`; see "The SEO screen" above for
@@ -1371,6 +1382,28 @@ against two more things a server has to keep alive.
 An enquiry is still saved in the request that brings it, so no background process can lose one. What
 is queued is the email about it — see below — which is why a worker is back in `composer dev` and in
 the process table under "Running it in production".
+
+### Tag Manager is told when an enquiry is saved
+
+Both forms push `{ event: 'enquiry_sent', form: 'contact-form' | 'agent-finder' }` onto
+`window.dataLayer` from their `onSuccess`, through `components/announceEnquiry.js`. The form names are
+the SyncID source slugs, so the outside world has one name for each form. `onSuccess` is the only
+place that means "saved": a validation error goes to `onError`, and a 419 or 429 reaches neither.
+
+It exists because the agency's only form trigger was an Element Visibility trigger on
+`p.contact-form__sent`, which covers one form: Agent Finder, which brings in most enquiries, has a
+different success step and was never tracked. That element arrives through an Inertia visit with
+**no page reload**, so such a trigger also needs "Observe DOM changes" on (theirs had it), and it
+breaks the day the confirmation's markup changes. A named event depends on neither.
+
+When the agency reports "forms read zero", check the site before changing it. Their conversion tags
+are Google Ads ones, which only count visitors who arrived from an ad click, so organic enquiries
+never show there however correct the trigger is. The last time this was reported, every enquiry had
+been saved, forwarded and emailed, and the only real gap was Agent Finder. **It carries the form's
+name and nothing else.** The name, email and address belong to the
+sender, and a data layer is read by every tag in the container. Listening for it is GTM's business,
+with a Custom Event trigger on `enquiry_sent`. `e2e/public` asserts the event after a send and its
+absence after a refusal.
 
 ### The team is emailed about every enquiry
 

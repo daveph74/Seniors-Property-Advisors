@@ -30,7 +30,7 @@ class HomePageTest extends TestCase
         $this->get('/')->assertInertia(function ($page) {
             $globals = $page->toArray()['props']['globals'];
 
-            $this->assertSame('1300 277 228', $globals['phone']['label']);
+            $this->assertSame('1800 455 488', $globals['phone']['label']);
             $this->assertContains('How it works', array_column($globals['nav']['links'], 'label'));
 
             /* Blog is nested under Resources, so the menu fits the content column. */

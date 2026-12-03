@@ -1,6 +1,7 @@
 import { router, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import AddressAutocomplete from './AddressAutocomplete';
+import announceEnquiry from './announceEnquiry';
 import { BEST_TIMES, PROPERTY_TYPES, TIMELINES, labelFor } from './findMyAgentOptions';
 
 /** Marks a question as one that has to be answered. */
@@ -278,6 +279,7 @@ export default function FindMyAgentModal({ open, onClose, site = {} }) {
             preserveScroll: true,
             onSuccess: () => {
                 answered = true;
+                announceEnquiry('agent-finder');
                 setStep(4);
             },
             onError: (serverErrors) => {

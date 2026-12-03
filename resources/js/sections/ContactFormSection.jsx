@@ -1,6 +1,7 @@
 import { useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { useHeadingLevel, lookClass } from './headingLevel';
+import announceEnquiry from '../components/announceEnquiry';
 
 const FIELDS = [
     { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name' },
@@ -44,7 +45,10 @@ export default function ContactFormSection({ data, anchor, editing = false, site
 
         post('/enquiries', {
             preserveScroll: true,
-            onSuccess: () => { answered = true; },
+            onSuccess: () => {
+                answered = true;
+                announceEnquiry('contact-form');
+            },
             onError: () => { answered = true; },
             onFinish: () => {
                 if (! answered) {

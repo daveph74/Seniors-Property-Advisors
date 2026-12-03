@@ -71,6 +71,15 @@ class SecurityHeaders
         'https://www.facebook.com',
     ];
 
+    private const CLARITY_INLINE = [
+        "'sha256-k67FGHBXOejW3b4JUM+wsZ6IR7wmuc1qdGkG1qytnKw='",
+    ];
+
+    private const CLARITY_HOSTS = [
+        'https://*.clarity.ms',
+        'https://c.bing.com',
+    ];
+
     public function handle(Request $request, Closure $next): Response
     {
         $nonce = Vite::useCspNonce();
@@ -163,6 +172,9 @@ class SecurityHeaders
                     array_push($script, ...self::META_SCRIPTS, ...self::META_INLINE);
                     array_push($connect, ...self::META_HOSTS);
                     array_push($img, ...self::META_IMAGES);
+                    array_push($script, ...self::CLARITY_INLINE, ...self::CLARITY_HOSTS);
+                    array_push($connect, ...self::CLARITY_HOSTS);
+                    array_push($img, ...self::CLARITY_HOSTS);
                     $style[] = 'https://fonts.googleapis.com';
                     $font[] = 'https://fonts.gstatic.com';
                 }
